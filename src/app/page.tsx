@@ -8,7 +8,12 @@ import { ZentraApp } from "@/components/ZentraApp";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  await ensureSeeded(false);
+  try {
+    await ensureSeeded(false);
+  } catch (seedErr) {
+    console.error("Auto-seed error on HomePage (database tables may need 'prisma db push'):", seedErr);
+  }
+
   const auth = await getAuthContext();
   if (!auth) {
     redirect("/login");
