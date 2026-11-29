@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>ZENTRA AI - Navigation Menu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cream: '#fcf9f6',
+              surface: '#ffffff',
+              cardHeader: '#fdf3eb',
+              border: '#eee7e0',
+              terracotta: '#d84315',
+              terracottaDark: '#c6390a',
+              terracottaLight: '#feebe6',
+              ink: '#1a1513',
+              inkMuted: '#736b66',
+              inkLight: '#a19993',
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'SF Pro Display', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-rules">
+    /* Solid flat styling - no gradients allowed */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #12100e;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .custom-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-0 sm:p-4 text-brand-ink antialiased select-none font-sans">
+<!-- BEGIN: MobileContainer -->
+<!-- Container styled to reflect a mobile viewport (390px native layout feel) -->
+<main class="w-full max-w-[412px] bg-brand-cream min-h-screen sm:min-h-[880px] sm:max-h-[920px] sm:rounded-[44px] shadow-2xl overflow-hidden flex flex-col relative border-0 sm:border sm:border-brand-border">
+<!-- BEGIN: StatusBar -->
+<!-- iOS Native Style Status Bar -->
+<header class="w-full pt-3 px-6 pb-2 flex justify-between items-center text-xs font-semibold tracking-tight text-brand-ink z-20 shrink-0" data-purpose="ios-status-bar">
+<span>09:41</span>
+<!-- Dynamic Island simulated cutout -->
+<div class="w-24 h-4 bg-brand-ink rounded-full"></div>
+<div class="flex items-center gap-1.5">
+<!-- Cellular Signal Icon -->
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24">
+<path d="M2 17h3v4H2v-4zm6-5h3v9H8v-9zm6-5h3v14h-3V7zm6-5h3v19h-3V2z"></path>
+</svg>
+<!-- Wifi Icon -->
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98A16.88 16.88 0 0012 4zm0 3c3.8 0 7.27 1.48 9.87 3.91L12 18.77 2.13 10.91A13.9 13.9 0 0112 7z"></path>
+</svg>
+<!-- Battery Icon -->
+<div class="w-5 h-2.5 border border-brand-ink rounded-sm p-0.5 flex items-center">
+<div class="h-full w-3 bg-brand-ink rounded-[1px]"></div>
+</div>
+</div>
+</header>
+<!-- END: StatusBar -->
+<!-- BEGIN: TopNavigationHeader -->
+<!-- Drawer Title and Controls -->
+<div class="px-5 py-3 flex items-center justify-between border-b border-brand-border bg-brand-cream shrink-0" data-purpose="drawer-header">
+<div class="flex items-center gap-3">
+<!-- Hamburger Menu Visual -->
+<button aria-label="Menu" class="w-9 h-9 rounded-full flex flex-col items-center justify-center gap-1 bg-[#f4ece4] active:bg-[#eae1d7] transition-colors">
+<span class="w-4 h-0.5 bg-brand-ink rounded-full"></span>
+<span class="w-4 h-0.5 bg-brand-ink rounded-full"></span>
+<span class="w-4 h-0.5 bg-brand-ink rounded-full"></span>
+</button>
+<div class="flex items-center gap-2">
+<h1 class="text-xl font-black tracking-tight text-brand-ink">MENU</h1>
+<span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-brand-terracotta text-white">
+            ZENTRA AI
+          </span>
+</div>
+</div>
+<!-- Close Drawer Action -->
+<button aria-label="Close" class="w-9 h-9 rounded-full flex items-center justify-center bg-[#f4ece4] hover:bg-[#eae1d7] text-brand-ink">
+<svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- END: TopNavigationHeader -->
+<!-- BEGIN: ScrollableContentArea -->
+<div class="flex-1 overflow-y-auto custom-scrollbar px-4 py-4 space-y-4">
+<!-- BEGIN: MerchantProfileSection -->
+<!-- Profile Box corresponding to top wireframe sketch -->
+<section class="bg-brand-surface rounded-2xl p-4 border border-brand-border shadow-sm" data-purpose="merchant-profile-card">
+<div class="flex justify-between items-start mb-2.5">
+<span class="text-[10px] tracking-wider uppercase font-bold text-brand-inkMuted">Merchant Profile</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            Active KYC
+          </span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex-1 pr-3">
+<h2 class="text-base font-bold text-brand-ink tracking-tight">Rameshwar Sharma</h2>
+<p class="text-xs font-semibold text-brand-terracotta mt-0.5">Sharma Handloom &amp; Crafts</p>
+<div class="mt-2 text-[11px] text-brand-inkMuted space-y-0.5 font-medium">
+<p>GST: <span class="text-brand-ink">09AABCS1429B1Z2</span></p>
+<p>Ph: <span class="text-brand-ink">+91 98392 41108</span></p>
+</div>
+</div>
+<!-- Merchant Avatar with terracotta frame -->
+<div class="flex flex-col items-center shrink-0">
+<div class="w-14 h-14 rounded-full border-2 border-brand-terracotta p-0.5 bg-brand-cream flex items-center justify-center">
+<div class="w-full h-full rounded-full bg-[#f4ece4] flex items-center justify-center text-brand-terracotta font-black text-lg">
+<svg class="w-7 h-7 text-brand-terracotta" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"></path>
+</svg>
+</div>
+</div>
+<button class="mt-1.5 text-[11px] font-bold text-brand-terracotta underline decoration-1 underline-offset-2">
+              Edit Shop
+            </button>
+</div>
+</div>
+</section>
+<!-- END: MerchantProfileSection -->
+<!-- BEGIN: WhatToDoTodayModule -->
+<!-- AI Assisted Action Items exactly styled after provided reference UI -->
+<section class="bg-brand-surface rounded-2xl border border-brand-border shadow-sm overflow-hidden" data-purpose="what-to-do-today-ai">
+<!-- Module Header -->
+<div class="bg-brand-cardHeader px-3.5 py-3 border-b border-brand-border flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-brand-terracotta text-white flex items-center justify-center text-xs font-bold shadow-sm">
+              ★
+            </span>
+<span class="text-xs font-extrabold tracking-wide text-brand-ink uppercase">
+              WHAT TO DO TODAY AI
+            </span>
+</div>
+<span class="bg-brand-terracotta text-white text-[10px] font-black tracking-wider px-2 py-0.5 rounded">
+            VYAPAR V2.4
+          </span>
+</div>
+<!-- Action Items List -->
+<ul class="divide-y divide-brand-border text-xs">
+<!-- Item 1: Stock Insights -->
+<li class="px-3.5 py-3 flex items-center justify-between hover:bg-brand-cream/60 transition-colors">
+<div class="flex items-start gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-brand-terracotta mt-1 shrink-0"></span>
+<div>
+<p class="font-bold text-[13px] text-brand-ink leading-tight">Stock insights</p>
+<p class="text-[11px] text-brand-inkMuted mt-0.5">Godown counts &amp; 3 low-inventory alerts</p>
+</div>
+</div>
+<div class="shrink-0 ml-2">
+<span class="px-2 py-1 bg-brand-terracottaLight text-brand-terracottaDark font-bold text-[11px] rounded-md inline-block">
+                3 Low
+              </span>
+</div>
+</li>
+<!-- Item 2: AI Business Insights -->
+<li class="px-3.5 py-3 flex items-center justify-between hover:bg-brand-cream/60 transition-colors">
+<div class="flex items-start gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-brand-ink mt-1 shrink-0"></span>
+<div>
+<p class="font-bold text-[13px] text-brand-ink leading-tight">AI Business insights</p>
+<p class="text-[11px] text-brand-inkMuted mt-0.5">Margin predictions &amp; Diwali prep trends</p>
+</div>
+</div>
+<div class="shrink-0 ml-2 text-brand-inkLight font-semibold text-sm">
+              ›
+            </div>
+</li>
+<!-- Item 3: Offline Assistant -->
+<li class="px-3.5 py-3 flex items-center justify-between hover:bg-brand-cream/60 transition-colors">
+<div class="flex items-start gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-[#059669] mt-1 shrink-0"></span>
+<div>
+<p class="font-bold text-[13px] text-brand-ink leading-tight">Offline assistant</p>
+<p class="text-[11px] text-[#047857] font-medium mt-0.5">100% Ready • Hindi voice model cached</p>
+</div>
+</div>
+<div class="shrink-0 ml-2">
+<span class="px-2 py-1 bg-emerald-50 text-emerald-700 border border-emerald-300 font-semibold text-[10px] rounded-md inline-block">
+                Local AI
+              </span>
+</div>
+</li>
+<!-- Item 4: Product Detection -->
+<li class="px-3.5 py-3 flex items-center justify-between hover:bg-brand-cream/60 transition-colors">
+<div class="flex items-start gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-brand-ink mt-1 shrink-0"></span>
+<div>
+<p class="font-bold text-[13px] text-brand-ink leading-tight">Product detection</p>
+<p class="text-[11px] text-brand-inkMuted mt-0.5">Instant camera billing &amp; barcode OCR</p>
+</div>
+</div>
+<div class="shrink-0 ml-2 text-brand-inkLight font-semibold text-sm">
+              ›
+            </div>
+</li>
+<!-- Item 5: Sales Tracking -->
+<li class="px-3.5 py-3 flex items-center justify-between hover:bg-brand-cream/60 transition-colors">
+<div class="flex items-start gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-brand-ink mt-1 shrink-0"></span>
+<div>
+<p class="font-bold text-[13px] text-brand-ink leading-tight">Sales tracking</p>
+<p class="text-[11px] text-brand-inkMuted mt-0.5">Today: ₹18,450 (UPI ₹12.3k • Cash ₹6.1k)</p>
+</div>
+</div>
+<div class="shrink-0 ml-2">
+<span class="font-black text-brand-ink text-xs tracking-tight">
+                ₹18,450
+              </span>
+</div>
+</li>
+<!-- Item 6: Udaar / Khata Ledger -->
+<li class="px-3.5 py-3 flex items-center justify-between hover:bg-brand-cream/60 transition-colors">
+<div class="flex items-start gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-brand-terracotta mt-1 shrink-0"></span>
+<div>
+<p class="font-bold text-[13px] text-brand-terracotta leading-tight">UDAAR / khata ledger</p>
+<p class="text-[11px] text-brand-inkMuted mt-0.5">₹8,920 to collect • 4 WhatsApp nudges</p>
+</div>
+</div>
+<div class="shrink-0 ml-2">
+<button class="px-2.5 py-1 bg-[#fff5f2] border border-brand-terracotta text-brand-terracotta font-bold text-[11px] rounded-lg active:bg-brand-terracottaLight">
+                Collect
+              </button>
+</div>
+</li>
+<!-- Item 7: Shop Preferences -->
+<li class="px-3.5 py-3 flex items-center justify-between hover:bg-brand-cream/60 transition-colors">
+<div class="flex items-start gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-brand-ink mt-1 shrink-0"></span>
+<div>
+<p class="font-bold text-[13px] text-brand-ink leading-tight">Shop preferences</p>
+<p class="text-[11px] text-brand-inkMuted mt-0.5">Printer, GST &amp; permissions</p>
+</div>
+</div>
+<div class="shrink-0 ml-2 text-brand-inkLight font-semibold text-sm">
+              ›
+            </div>
+</li>
+</ul>
+</section>
+<!-- END: WhatToDoTodayModule -->
+</div>
+<!-- END: ScrollableContentArea -->
+<!-- BEGIN: BottomDock -->
+<!-- Fixed bottom navigation rows matching sketch requirements -->
+<footer class="border-t border-brand-border bg-brand-cream px-5 pt-2.5 pb-2 shrink-0 space-y-1" data-purpose="dock-navigation">
+<!-- Settings Row -->
+<button class="w-full py-2.5 flex items-center justify-between rounded-lg active:bg-[#f2e9e1] transition-colors px-1">
+<div class="flex items-center gap-3">
+<!-- Cog Gear Icon -->
+<svg class="w-5 h-5 text-brand-ink stroke-[2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-xs font-black tracking-wider uppercase text-brand-ink">Settings</span>
+</div>
+<span class="text-[11px] font-semibold text-brand-inkMuted bg-[#eee7e0] px-2 py-0.5 rounded">v2.4.1</span>
+</button>
+<!-- Logout Row -->
+<button class="w-full py-2.5 flex items-center justify-between rounded-lg active:bg-brand-terracottaLight transition-colors px-1">
+<div class="flex items-center gap-3">
+<!-- Exit Door Icon -->
+<svg class="w-5 h-5 text-brand-terracotta stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-xs font-black tracking-wider uppercase text-brand-terracotta">Logout</span>
+</div>
+<span class="text-[11px] font-medium text-brand-inkMuted">Shop Session #41</span>
+</button>
+<!-- iOS Home Indicator -->
+<div class="w-full pt-2 pb-1 flex justify-center">
+<div class="w-32 h-1 bg-[#1a1513]/30 rounded-full"></div>
+</div>
+</footer>
+<!-- END: BottomDock -->
+</main>
+<!-- END: MobileContainer -->
+</body></html>

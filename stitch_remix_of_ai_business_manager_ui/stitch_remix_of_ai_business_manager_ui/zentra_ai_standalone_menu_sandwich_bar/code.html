@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Zentra AI - Navigation Menu</title>
+<!-- Tailwind CSS CDN with forms and container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Space Grotesk & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#d84315',
+              dark: '#bf360c',
+              light: '#fbe9e7',
+              tint: '#fdf3ed'
+            },
+            ink: {
+              DEFAULT: '#1c1b1f',
+              muted: '#65605d',
+              light: '#8f8883'
+            },
+            warmBg: '#f8f5f2',
+            cardBg: '#ffffff',
+            badgeBg: '#fae3d9',
+            badgeText: '#ad320c',
+            borderLight: '#eee7e0'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-scroll-and-layout">
+    /* Subtle touch interactions & scroll lock behavior */
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: #242220;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-0 sm:p-4">
+<!-- BEGIN: MobileDeviceFrame -->
+<div class="relative w-full max-w-[412px] h-[100dvh] sm:h-[844px] bg-[#f8f5f2] sm:rounded-[44px] shadow-2xl overflow-hidden flex flex-col border border-borderLight" data-purpose="mobile-container">
+<!-- BEGIN: iOSStatusBar -->
+<header class="w-full pt-3 px-7 pb-2 flex justify-between items-center z-20 shrink-0 text-ink select-none" data-purpose="status-bar">
+<span class="text-sm font-semibold tracking-tight font-sans">09:41</span>
+<!-- Dynamic Island / Speaker notch mimic on mobile -->
+<div class="w-20 h-4 bg-ink/10 rounded-full hidden sm:block"></div>
+<div class="flex items-center space-x-2 text-ink">
+<!-- Cellular signal icon -->
+<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+<rect height="5" rx="1" width="3" x="2" y="16"></rect>
+<rect height="9" rx="1" width="3" x="7" y="12"></rect>
+<rect height="13" rx="1" width="3" x="12" y="8"></rect>
+<rect height="17" rx="1" width="3" x="17" y="4"></rect>
+</svg>
+<!-- Wifi icon -->
+<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4zm0 3.5c3.7 0 7.07 1.48 9.56 3.9L12 19.08 2.44 11.4C4.93 8.98 8.3 7.5 12 7.5z"></path>
+</svg>
+<!-- Battery icon -->
+<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+<rect fill="none" height="12" rx="3" stroke="currentColor" stroke-width="2" width="18" x="2" y="6"></rect>
+<rect height="8" rx="1.5" width="12" x="4" y="8"></rect>
+<path d="M21 10h1a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-1v-4z"></path>
+</svg>
+</div>
+</header>
+<!-- END: iOSStatusBar -->
+<!-- BEGIN: HeaderBar -->
+<div class="px-5 pt-3 pb-3 flex items-center justify-between shrink-0" data-purpose="app-header">
+<div class="flex items-center space-x-3">
+<!-- App Icon -->
+<div class="w-9 h-9 rounded-xl bg-brand flex items-center justify-center shadow-sm">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+<polyline points="9 22 9 12 15 12 15 22"></polyline>
+</svg>
+</div>
+<!-- Logo Text -->
+<h1 class="text-xl font-bold font-display tracking-tight text-ink uppercase">ZENTRA AI</h1>
+</div>
+<!-- Close Drawer Button -->
+<button aria-label="Close menu" class="w-8 h-8 rounded-full flex items-center justify-center text-ink hover:bg-black/5 active:scale-95 transition-transform" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+<line x1="18" x2="6" y1="6" y2="18"></line>
+<line x1="6" x2="18" y1="6" y2="18"></line>
+</svg>
+</button>
+</div>
+<!-- END: HeaderBar -->
+<!-- Scrollable Menu Content -->
+<main class="flex-1 overflow-y-auto px-5 pt-2 pb-6 space-y-4 no-scrollbar" data-purpose="menu-body">
+<!-- BEGIN: MerchantProfileCard -->
+<div class="bg-cardBg rounded-2xl p-4 border border-borderLight shadow-sm space-y-3" data-purpose="profile-card"><div class="flex items-start justify-between gap-3">
+  <div class="flex items-center space-x-3 min-w-0">
+    <div class="relative w-12 h-12 rounded-xl bg-brand flex items-center justify-center text-white font-bold font-display text-base tracking-wide shadow-sm shrink-0">
+      RS
+      <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-brand border-2 border-white rounded-full"></span>
+    </div>
+    <div class="min-w-0">
+      <div class="flex items-center space-x-1.5">
+        <h2 class="text-base font-bold text-ink leading-tight truncate">Ramesh Sharma</h2>
+      </div>
+      <p class="text-xs text-ink-muted truncate font-medium mt-0.5">Sharma Handloom &amp; Crafts</p>
+      <p class="text-[11px] text-ink-light truncate">Chandni Chowk • GST: 07AAAFS4920K1Z2</p>
+    </div>
+  </div>
+  <span class="inline-flex items-center px-2 py-0.5 rounded bg-[#fbe7df] text-[10px] font-bold text-brand uppercase tracking-wider shrink-0 mt-0.5">
+    VERIFIED
+  </span>
+</div>
+<a class="w-full mt-3 py-2 px-3 bg-[#faf7f4] hover:bg-[#f3ede8] rounded-xl flex items-center justify-between text-xs font-semibold text-ink transition-colors border border-borderLight" href="#kyc-profile">
+  <div class="flex items-center space-x-2">
+    <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+      <rect height="14" rx="2" ry="2" width="20" x="2" y="7"></rect>
+      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+    </svg>
+    <span>Merchant KYC &amp; Profile</span>
+  </div>
+  <svg class="w-3.5 h-3.5 text-ink-light" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</a></div>
+<!-- END: MerchantProfileCard -->
+<!-- BEGIN: SectionHeaderBrief -->
+<div class="bg-[#fcefe9] rounded-xl px-3.5 py-2.5 flex items-center justify-between border border-[#f5ded5]" data-purpose="daily-brief-strip">
+<div class="flex items-center space-x-2">
+<!-- Sparkle icon -->
+<svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+</svg>
+<span class="text-sm font-bold text-ink tracking-tight font-display">What To Do Today</span>
+</div>
+<span class="bg-brand text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
+          DAILY BRIEF
+        </span>
+</div>
+<!-- END: SectionHeaderBrief -->
+<!-- BEGIN: NavigationMenuList -->
+<nav class="space-y-1 pt-1" data-purpose="primary-navigation">
+<!-- 1. Stock Insights -->
+<a class="flex items-center space-x-3.5 px-3 py-2.5 rounded-xl text-ink hover:bg-black/5 active:bg-black/10 transition-colors group" href="#stock">
+<div class="text-ink group-hover:text-brand transition-colors">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+<path d="m3.3 7 8.7 5 8.7-5"></path>
+<path d="M12 22V12"></path>
+</svg>
+</div>
+<span class="text-sm font-medium">Stock Insights</span>
+</a>
+<!-- 2. AI Business Insights -->
+<a class="flex items-center space-x-3.5 px-3 py-2.5 rounded-xl text-ink hover:bg-black/5 active:bg-black/10 transition-colors group" href="#business-insights">
+<div class="text-ink group-hover:text-brand transition-colors">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+<polyline points="17 6 23 6 23 12"></polyline>
+</svg>
+</div>
+<span class="text-sm font-medium">AI Business Insights</span>
+</a>
+<!-- 3. Offline Assistant -->
+<a class="flex items-center space-x-3.5 px-3 py-2.5 rounded-xl text-ink hover:bg-black/5 active:bg-black/10 transition-colors group" href="#offline-assistant">
+<div class="text-ink group-hover:text-brand transition-colors">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="m2 2 20 20"></path>
+<path d="M5.782 5.782A7 7 0 0 0 4 10a4 4 0 0 0 .5 7.5h10.5a4.2 4.2 0 0 0 2.2-.62"></path>
+<path d="M18.8 14.8A4 4 0 0 0 19 10a7 7 0 0 0-11.45-5.26"></path>
+</svg>
+</div>
+<span class="text-sm font-medium">Offline Assistant</span>
+</a>
+<!-- 4. Product Detection -->
+<a class="flex items-center space-x-3.5 px-3 py-2.5 rounded-xl text-ink hover:bg-black/5 active:bg-black/10 transition-colors group" href="#product-detection">
+<div class="text-ink group-hover:text-brand transition-colors">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+<path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+<path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+<path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+<rect height="10" rx="1" width="10" x="7" y="7"></rect>
+</svg>
+</div>
+<span class="text-sm font-medium">Product Detection</span>
+</a>
+<!-- 5. Sales Tracking -->
+<a class="flex items-center space-x-3.5 px-3 py-2.5 rounded-xl text-ink hover:bg-black/5 active:bg-black/10 transition-colors group" href="#sales-tracking">
+<div class="text-ink group-hover:text-brand transition-colors">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10Z"></path>
+<path d="M8 7V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3"></path>
+<line x1="8" x2="16" y1="12" y2="12"></line>
+<line x1="8" x2="12" y1="15" y2="15"></line>
+</svg>
+</div>
+<span class="text-sm font-medium">Sales Tracking</span>
+</a>
+<!-- 6. Udhar / Khata Ledger -->
+<a class="flex items-center space-x-3.5 px-3 py-2.5 rounded-xl text-ink hover:bg-black/5 active:bg-black/10 transition-colors group" href="#khata-ledger">
+<div class="text-ink group-hover:text-brand transition-colors">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+<path d="M6 6h10"></path>
+<path d="M6 10h10"></path>
+</svg>
+</div>
+<span class="text-sm font-medium">Udhar / Khata Ledger</span>
+</a>
+<!-- 7. Shop Preferences -->
+<a class="flex items-center space-x-3.5 px-3 py-2.5 rounded-xl text-ink hover:bg-black/5 active:bg-black/10 transition-colors group" href="#shop-preferences">
+<div class="text-ink group-hover:text-brand transition-colors">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<line x1="4" x2="4" y1="21" y2="14"></line>
+<line x1="4" x2="4" y1="10" y2="3"></line>
+<line x1="12" x2="12" y1="21" y2="12"></line>
+<line x1="12" x2="12" y1="8" y2="3"></line>
+<line x1="20" x2="20" y1="21" y2="16"></line>
+<line x1="20" x2="20" y1="12" y2="3"></line>
+<line x1="1" x2="7" y1="14" y2="14"></line>
+<line x1="9" x2="15" y1="8" y2="8"></line>
+<line x1="17" x2="23" y1="16" y2="16"></line>
+</svg>
+</div>
+<span class="text-sm font-medium">Shop Preferences</span>
+</a>
+</nav>
+<!-- END: NavigationMenuList -->
+</main>
+<!-- BEGIN: BottomDock -->
+<footer class="mt-auto px-5 py-2.5 border-t border-borderLight bg-cardBg shrink-0 flex flex-col space-y-0.5" data-purpose="footer-dock">
+<!-- 1. Switch Stores -->
+<a class="flex items-center space-x-3.5 px-3 py-2 text-ink hover:text-brand hover:bg-black/5 rounded-xl transition-colors group" href="#switch-stores">
+<div class="text-ink group-hover:text-brand transition-colors">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+<polyline points="9 22 9 12 15 12 15 22"></polyline>
+<path d="M17 10l-3 3 3 3"></path>
+</svg>
+</div>
+<span class="text-sm font-medium">Switch Stores</span>
+</a>
+<!-- 2. Help & Support -->
+<a class="flex items-center space-x-3.5 px-3 py-2 text-ink hover:text-brand hover:bg-black/5 rounded-xl transition-colors group" href="#help-support">
+<div class="text-ink group-hover:text-brand transition-colors">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+<line x1="12" x2="12.01" y1="17" y2="17"></line>
+</svg>
+</div>
+<span class="text-sm font-medium">Help &amp; Support</span>
+</a>
+<!-- 3. Settings -->
+<a class="flex items-center space-x-3.5 px-3 py-2 text-ink hover:text-brand hover:bg-black/5 rounded-xl transition-colors group" href="#settings">
+<div class="text-ink group-hover:text-brand transition-colors">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="3"></circle>
+<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+</svg>
+</div>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<!-- 4. Logout -->
+<a class="flex items-center space-x-3.5 px-3 py-2 text-brand hover:bg-brand/10 rounded-xl transition-colors font-medium group" href="#logout">
+<div class="text-brand transition-colors">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+<polyline points="16 17 21 12 16 7"></polyline>
+<line x1="21" x2="9" y1="12" y2="12"></line>
+</svg>
+</div>
+<span class="text-sm font-bold">Logout</span>
+</a>
+</footer>
+<!-- END: BottomDock -->
+<!-- Home Indicator line for iPhone frame -->
+<div class="w-full pb-2 pt-1 flex justify-center bg-cardBg sm:rounded-b-[44px]" data-purpose="home-indicator">
+<div class="w-32 h-1 bg-ink/20 rounded-full"></div>
+</div>
+</div>
+<!-- END: MobileDeviceFrame -->
+
+
+</body></html>

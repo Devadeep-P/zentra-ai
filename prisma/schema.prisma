@@ -1,0 +1,164 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String   @id @default(cuid())
+  fullName          String
+  phoneOrEmail      String   @unique
+  passwordHash      String
+  preferredLanguage String   @default("en") // te | hi | en
+  activeShopId      String?
+  shops             Shop[]
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Shop {
+  id         String   @id @default(cuid())
+  ownerId    String
+  owner      User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  shopName   String
+  shopType   String   @default("General Store")
+  location   String   @default("")
+  isArchived Boolean  @default(false)
+
+  products      Product[]
+  customers     Customer[]
+  sales         Sale[]
+  creditEntries CreditLedger[]
+  expenses      Expense[]
+  voiceLogs     VoiceTransactionLog[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([ownerId])
+}
+
+model Product {
+  id                String   @id @default(cuid())
+  shopId            String
+  shop              Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  name              String
+  sku               String
+  category          String
+  unit              String   @default("pcs")
+  costPrice         Float
+  sellingPrice      Float
+  stockQty          Int
+  lowStockThreshold Int      @default(5)
+  supplier          String?
+  sales             Sale[]
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([shopId, sku])
+  @@index([shopId])
+}
+
+model Customer {
+  id            String         @id @default(cuid())
+  shopId        String
+  shop          Shop           @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  name          String
+  phone         String?
+  address       String?
+  notes         String?
+  sales         Sale[]
+  creditEntries CreditLedger[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([shopId])
+}
+
+model Sale {
+  id           String    @id @default(cuid())
+  shopId       String
+  shop         Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  invoiceNo    String
+  productId    String?
+  product      Product?  @relation(fields: [productId], references: [id], onDelete: SetNull)
+  itemName     String
+  quantity     Int       @default(1)
+  unitPrice    Float
+  totalAmount  Float
+  costAmount   Float     @default(0)
+  profitAmount Float     @default(0)
+  paymentMode  String    @default("UPI")
+  customerId   String?
+  customer     Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customerName String?
+  notes        String?
+  soldAt       DateTime  @default(now())
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@unique([shopId, invoiceNo])
+  @@index([shopId])
+}
+
+model CreditLedger {
+  id          String    @id @default(cuid())
+  shopId      String
+  shop        Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  customerId  String
+  customer    Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  type        String
+  amount      Float
+  description String
+  paymentMode String?
+  dueDate     DateTime?
+  status      String    @default("OPEN")
+  entryDate   DateTime  @default(now())
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([shopId])
+}
+
+model Expense {
+  id          String   @id @default(cuid())
+  shopId      String
+  shop        Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  title       String
+  category    String
+  amount      Float
+  paymentMode String   @default("CASH")
+  vendor      String?
+  notes       String?
+  expenseDate DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([shopId])
+}
+
+model VoiceTransactionLog {
+  id               String   @id @default(cuid())
+  shopId           String
+  shop             Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  rawTranscript    String
+  detectedIntent   String
+  parsedPayload    String
+  summaryText      String
+  executionBadge   String
+  executionDetail  String
+  amount           Float?
+  status           String   @default("CONFIRMED")
+  linkedEntityType String?
+  linkedEntityId   String?
+  undoPayload      String?
+  source           String   @default("Voice")
+  detectedLanguage String   @default("en")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([shopId])
+}

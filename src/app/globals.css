@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+
+  --color-canvas: #FAFAF7;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F5F4F0;
+  --color-border-hairline: #EAE5DE;
+  --color-terracotta: #D84315;
+  --color-terracotta-dark: #BF360C;
+  --color-terracotta-tint: #FFF5F2;
+  --color-bisque: #FFCCBC;
+  --color-bisque-soft: #FED7CA;
+  --color-clay: #8D6E63;
+  --color-clay-dark: #5A413A;
+  --color-ink: #18181B;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #FAFAF7;
+  color: #18181B;
+  font-family: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+}
+
+.font-display {
+  font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
