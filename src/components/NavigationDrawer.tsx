@@ -456,7 +456,7 @@ export function NavigationDrawer({
                 settings
               </span>
               <span className="text-[13px] font-semibold uppercase tracking-wide">
-                Shop Preferences
+                Settings
               </span>
             </div>
             <span className="text-[11px] text-[#8D6E63] tabular-nums">{userName.split(" ")[0]}</span>
