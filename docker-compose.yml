@@ -1,0 +1,44 @@
+services:
+
+  # ── PostgreSQL database ──────────────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: zentra
+      POSTGRES_PASSWORD: zentra_pass
+      POSTGRES_DB: zentra_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zentra -d zentra_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ── Next.js web application ──────────────────────────────────────────────────
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Override DATABASE_URL to point at the Docker-internal 'db' service.
+      # This takes priority over any DATABASE_URL value in .env, so the app
+      # always connects to the local Postgres container when running in Docker.
+      DATABASE_URL: "postgresql://zentra:zentra_pass@db:5432/zentra_db?schema=public"
+    env_file:
+      # Loads GEMINI_API_KEY (and any other vars) from your local .env file.
+      # DATABASE_URL above still wins over what .env contains.
+      - path: .env
+        required: false   # won't fail if .env doesn't exist
+    restart: unless-stopped
+
+# ── Named volumes ────────────────────────────────────────────────────────────
+volumes:
+  postgres_data:
